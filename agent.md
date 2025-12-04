@@ -104,8 +104,71 @@ begin
 end;
 ```
 
+### Fortran（前置型指定）
 
+```fortran
+type_specifier: "INTEGER" | "REAL" | "CHARACTER" ;
+declaration: type_specifier identifier_list ";" ;
+```
 
+```fortran
+INTEGER x, y
+INTEGER sum
+x = 10
+y = 20
+sum = x + y
+
+INTEGER FUNCTION func(a, b)
+    INTEGER a, b
+    func = a + b
+END FUNCTION func
+```
+### COBOL（後置型指定）
+
+```cobol
+type_specifier: "PIC 9" | "PIC X" ;
+declaration: "01" identifier "PIC" type_specifier "." ;
+```
+
+```cobol
+01  X        PIC 9.
+01  Y        PIC 9.
+01  SUM      PIC 9.
+
+MOVE 10 TO X
+MOVE 20 TO Y
+ADD X TO Y GIVING SUM
+
+PROCEDURE DIVISION.
+FUNCTION-ID. FUNC.
+    INPUT-OUTPUT SECTION.
+    LINKAGE SECTION.
+    01 A PIC 9.
+    01 B PIC 9.
+    PROCEDURE DIVISION USING A B RETURNING FUNC.
+    ADD A TO B GIVING FUNC.
+    EXIT FUNCTION.
+```
+
+### Ada（後置型指定）
+
+```ada
+type_specifier: "Integer" | "Float" | "Character" ;
+declaration: identifier ":" type_specifier ";" ;
+```
+
+```ada
+X : Integer;
+Y : Integer;
+SUM : Integer;
+X := 10;
+Y := 20;
+SUM := X + Y;
+function Func(A : Integer; B : Integer) return Integer is
+begin
+    return A + B;
+end Func;
+``` 
 
 
 

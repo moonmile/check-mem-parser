@@ -27,12 +27,12 @@ X : Integer := 10;
 
 ## 登場時期
 
-- Fortran 1957 年
-- COBOL 1959 年
-- Pascal 1970 年代
-- C 言語 1972 年
-- Ada 1980 年代
-- Java 1995 年
+- Fortran 1957 年  前置型
+- COBOL 1959 年    後置型
+- Pascal 1970 年代  後置型
+- C 言語 1972 年   前置型
+- Ada 1980 年代    後置型
+- Java 1995 年     前置型
 
 ## 仮説
 
@@ -131,23 +131,36 @@ declaration: "01" identifier "PIC" type_specifier "." ;
 ```
 
 ```cobol
-01  X        PIC 9.
-01  Y        PIC 9.
-01  SUM      PIC 9.
+IDENTIFICATION DIVISION.
+PROGRAM-ID. SAMPLE.
 
-MOVE 10 TO X
-MOVE 20 TO Y
-ADD X TO Y GIVING SUM
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 X        PIC 9(4) VALUE 0.
+01 Y        PIC 9(4) VALUE 0.
+01 SUM      PIC 9(4) VALUE 0.
+01 A        PIC 9(4) VALUE 0.
+01 B        PIC 9(4) VALUE 0.
+01 RESULT   PIC 9(4) VALUE 0.
 
 PROCEDURE DIVISION.
-FUNCTION-ID. FUNC.
-    INPUT-OUTPUT SECTION.
-    LINKAGE SECTION.
-    01 A PIC 9.
-    01 B PIC 9.
-    PROCEDURE DIVISION USING A B RETURNING FUNC.
-    ADD A TO B GIVING FUNC.
-    EXIT FUNCTION.
+MAIN-PARA.
+    MOVE 10 TO X.
+    MOVE 20 TO Y.
+    ADD X TO Y GIVING SUM.
+
+    MOVE 5 TO A.
+    MOVE 7 TO B.
+    PERFORM FUNC-PARA.
+
+    DISPLAY "SUM = " SUM.
+    DISPLAY "FUNC(A,B) = " RESULT.
+
+    STOP RUN.
+
+FUNC-PARA.
+    ADD A TO B GIVING RESULT.
+    EXIT.
 ```
 
 ### Ada（後置型指定）
@@ -170,12 +183,60 @@ begin
 end Func;
 ``` 
 
+### Java （前置型指定）
 
+```java
+type_specifier: "int" | "float" | "char" ;
+declaration: type_specifier identifier ";" ;
+```
 
+```java
+int x, y;
+int sum;
+x = 10;
+y = 20;
+sum = x + y;
+int func(int a, int b) {
+    return a + b;
+}
+```
 
+### Kotlin（後置型指定）
 
+```kotlin
+type_specifier: "Int" | "Float" | "Char" ;
+declaration: "var" identifier ":" type_specifier ;
+```
 
+```kotlin
+var x: Int
+var y: Int
+var sum: Int
+x = 10
+y = 20
+sum = x + y
+fun func(a: Int, b: Int): Int {
+    return a + b
+}
+```
 
+### Lisp（前置型指定）
+
+```lisp
+type_specifier: 'int | 'float | 'char ;
+declaration: (declaim (type type_specifier identifier)) ;
+```
+
+```lisp
+(declaim (type 'int x))
+(declaim (type 'int y))
+(declaim (type 'int sum))
+(setf x 10)
+(setf y 20)
+(setf sum (+ x y))
+(defun func (a b)
+  (+ a b))
+```
 
 
 

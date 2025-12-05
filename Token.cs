@@ -24,6 +24,50 @@ public enum TokenType
     Begin,          // begin
     End,            // end
     
+    // Fortran キーワード
+    Integer,        // INTEGER (Fortran の型指定子)
+    Real,           // REAL
+    Character,      // CHARACTER
+    EndFunction,    // END FUNCTION
+    
+    // COBOL キーワード
+    Pic,            // PIC
+    Move,           // MOVE
+    To,             // TO
+    Add,            // ADD
+    Giving,         // GIVING
+    LevelNumber,    // 01, 77 など
+    Procedure,      // PROCEDURE
+    Division,       // DIVISION
+    Section,        // SECTION
+    Using,          // USING
+    Returning,      // RETURNING
+    Exit,           // EXIT
+    Identification, // IDENTIFICATION
+    ProgramId,      // PROGRAM-ID
+    Data,           // DATA
+    WorkingStorage, // WORKING-STORAGE
+    Value,          // VALUE
+    Perform,        // PERFORM
+    Display,        // DISPLAY
+    Stop,           // STOP
+    Run,            // RUN
+    StringLiteral,  // "..." 文字列リテラル
+    
+    // Ada キーワード
+    Is,             // is
+    
+    // Kotlin キーワード
+    Fun,            // fun
+    Val,            // val (読み取り専用)
+    
+    // Lisp キーワード
+    Declaim,        // declaim
+    Type,           // type
+    Setf,           // setf
+    Defun,          // defun
+    Quote,          // ' (quote)
+    
     // 演算子
     Assign,         // = (C) または := (Pascal)
     Colon,          // :
@@ -39,6 +83,7 @@ public enum TokenType
     RightParen,     // )
     LeftBrace,      // {
     RightBrace,     // }
+    Dot,            // .
     
     // 終端
     Eof,            // ファイル終端

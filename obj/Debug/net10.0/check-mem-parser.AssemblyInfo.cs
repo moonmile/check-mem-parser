@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("check-mem-parser")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f67d9ff99eb4293b53ff8058aa7083e5f6095ecd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a1297ddb17def942fd83458fa271f1362e09a39")]
 [assembly: System.Reflection.AssemblyProductAttribute("check-mem-parser")]
 [assembly: System.Reflection.AssemblyTitleAttribute("check-mem-parser")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
